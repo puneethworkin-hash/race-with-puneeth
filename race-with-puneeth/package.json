@@ -1,0 +1,10 @@
+{
+  "name": "race-with-puneeth",
+  "version": "2.0.0",
+  "private": true,
+  "description": "RACE WITH PUNEETH online multiplayer 3D racing game",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2", "socket.io": "^4.8.1"},
+  "engines": {"node": ">=18"}
+}
