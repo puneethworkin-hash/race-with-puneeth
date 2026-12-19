@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta name="google-site-verification" content="00iaV194nTG8o7kCqp0d6rjsgo4fFEiN9JGYM5ka-AU" />
+<html lang="en"><head>
+    <meta name="google-site-verification" content="00iaV194nTG8o7kCqp0d6rjsgo4fFEiN9JGYM5ka-AU">
 <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>RACE WITH PUNEETH — Free Browser Driving Game</title>
   <meta name="description" content="Play RACE WITH PUNEETH, a free browser driving game by Puneeth. Enjoy a supercar-style driving demo, explore the road and test your driving skills.">
   <meta name="robots" content="index,follow">
@@ -11,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="RACE WITH PUNEETH — Free Driving Game">
   <meta property="og:description" content="Play RACE WITH PUNEETH, a free browser driving game by Puneeth. Start driving right in your browser.">
-  <meta property="og:image" content="https://glittering-lily-400fe3.netlify.app/preview.jpg">
+  <meta property="og:image" content="https://dreamy-platypus-fab0d1.netlify.app/preview.jpg">
   <meta name="theme-color" content="#080b12">
   <script type="application/ld+json">
   {
@@ -50,20 +49,46 @@
     h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:8px 0}.muted{color:var(--muted);line-height:1.65}
     .game-shell{border:1px solid #344054;border-radius:16px;overflow:hidden;background:#0d1420}
     .game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 17px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
-    #game3d{display:block;width:100%;height:490px;background:#182333;position:relative}#game3d canvas{display:block;width:100%;height:100%}
+    #game{display:block;width:100%;height:490px;background:linear-gradient(#7da4bd,#d6d6c4 58%,#4d6541 59%,#253a2c);touch-action:none;user-select:none;-webkit-user-select:none}
     .game-bottom{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 17px;flex-wrap:wrap}
     .controls{display:flex;gap:8px;flex-wrap:wrap}.key{border:1px solid #526078;border-radius:6px;padding:5px 9px;color:#e7edf7;font-size:12px}
+    .canvas-wrap{position:relative;width:100%}
+    .char-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;background:rgba(8,11,18,0.88);backdrop-filter:blur(6px);text-align:center}
+    .char-overlay.hidden{display:none}
+    .char-title{font-size:clamp(18px,3.2vw,26px);font-weight:950;letter-spacing:.04em;color:#f6f8fc;margin:0}
+    .char-sub{font-size:12px;color:#a8b2c5;margin:-8px 0 2px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+    .char-grid{display:grid;grid-template-columns:repeat(2,minmax(120px,170px));gap:12px;width:min(360px,100%)}
+    .char-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:14px;border:2px solid #344054;background:#111827;color:#f6f8fc;cursor:pointer;transition:transform .12s,border-color .12s,background .12s;-webkit-tap-highlight-color:transparent}
+    .char-card:hover{transform:translateY(-2px);border-color:#64748b}
+    .char-card.selected.male{border-color:#c7ff4a;background:#162210;box-shadow:0 0 18px rgba(199,255,74,0.22)}
+    .char-card.selected.female{border-color:#38bdf8;background:#0e1f2e;box-shadow:0 0 18px rgba(56,189,248,0.22)}
+    .char-avatar{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1e293b}
+    .char-card.male .char-avatar{border:2px solid #c7ff4a}
+    .char-card.female .char-avatar{border:2px solid #38bdf8}
+    .char-name{font-weight:900;font-size:15px;letter-spacing:.06em}
+    .char-role{font-size:11px;color:#a8b2c5;font-weight:600}
+    .char-start{min-width:190px;padding:12px 24px;border-radius:10px;border:0;background:var(--lime);color:#10150a;font-weight:900;font-size:14px;letter-spacing:.06em;cursor:pointer;transition:transform .08s,background .12s}
+    .char-start.female{background:#38bdf8;color:#06131c}
+    .char-start:active{transform:scale(.96)}
+    .head-btns{display:flex;gap:8px;flex-wrap:wrap}
+    @media(max-width:520px){.char-overlay{gap:10px;padding:12px}.char-card{padding:10px 8px;gap:6px}.char-avatar{width:50px;height:50px}.char-start{padding:10px 20px;font-size:13px}}
+    .touch-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 17px 16px;border-top:1px solid var(--line);background:#0a101a;touch-action:none;user-select:none;-webkit-user-select:none}
+    .touch-group{display:flex;gap:10px;align-items:center}
+    .ctrl-btn{min-width:60px;height:54px;padding:0 16px;border-radius:12px;border:1px solid #3a4760;background:#162033;color:var(--white);font-weight:800;font-size:15px;letter-spacing:.03em;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .06s,background .08s,color .08s}
+    .ctrl-btn.gas{background:var(--lime);color:#10150a;border-color:var(--lime);min-width:78px}
+    .ctrl-btn.brake{background:#2a1920;border-color:#7d3345;color:#ffd2dc}
+    .ctrl-btn.active,.ctrl-btn:active{transform:scale(.95);filter:brightness(1.18)}
+    .ctrl-btn.steer.active,.ctrl-btn.steer:active{background:#2b3d5c;border-color:var(--lime);color:var(--lime)}
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px}
     .feature b{display:block;font-size:18px;margin:10px 0}.feature p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
     footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
-    .lobby-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:22px}.lobby-panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}.field-label{display:block;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 8px}.field{width:100%;background:#0a101b;color:var(--white);border:1px solid #39465c;border-radius:8px;padding:13px;font:inherit}.track-grid,.car-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{background:#0a101b;border:1px solid #344054;border-radius:10px;padding:13px;text-align:left;color:var(--white);cursor:pointer;min-height:78px}.choice.active{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime);background:#182314}.choice strong{display:block;margin-bottom:5px}.choice small{color:var(--muted)}.room-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.room-result{display:none;margin-top:16px;padding:14px;border:1px solid #526b35;border-radius:9px;background:#172414}.room-result.show{display:block}.room-code{font-size:27px;font-weight:950;letter-spacing:.2em;color:var(--lime)}.notice{font-size:12px;color:#f2d58b;line-height:1.5;margin-top:14px}.mobile-pad{display:none;gap:9px;justify-content:center;margin-top:12px}.mobile-pad button{min-width:58px;min-height:48px;border-radius:9px;border:1px solid #526078;background:#172235;color:white;font-weight:900;touch-action:none}.mobile-pad .gas{background:#c7ff4a;color:#10150a;border-color:#c7ff4a}.selected-summary{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6}
-    @media(max-width:800px){.lobby-grid{grid-template-columns:1fr}.mobile-pad{display:flex}.hero{grid-template-columns:1fr;padding-top:52px}.hero-art{min-height:280px}.navlinks{display:none}.features{grid-template-columns:1fr}#game3d{height:360px}.section-head{display:block}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:52px}.hero-art{min-height:280px}.navlinks{display:none}.features{grid-template-columns:1fr}#game{height:360px}.section-head{display:block}.controls{display:none}.touch-controls{padding:12px}.ctrl-btn{min-width:56px;height:56px;padding:0 14px;font-size:14px}.ctrl-btn.gas{min-width:74px}}
   </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
   <a class="brand" href="#"><span>RACE WITH</span> PUNEETH</a>
-  <div class="navlinks"><a href="#multiplayer">Multiplayer</a><a href="#play">Play</a><a href="#features">Features</a><a href="#about">About</a></div>
+  <div class="navlinks"><a href="#play">Play</a><a href="#features">Features</a><a href="#about">About</a></div>
   <a class="btn" href="#play">PLAY NOW</a>
 </nav></div></header>
 <main>
@@ -72,110 +97,291 @@
       <h1>OWN THE<br><em>OPEN ROAD.</em></h1>
       <p class="lead">Start the engine. Find your line. Explore a wide-open driving world in your supercar. No download required for this browser demo.</p>
       <div class="actions"><a class="btn" href="#play">START DRIVING ↗</a><a class="btn secondary" href="#features">DISCOVER THE GAME</a></div>
-      <p class="muted">Desktop recommended · Keyboard controls · Free to play</p>
+      <p class="muted">Mobile &amp; Desktop · Touch &amp; Keyboard controls · Free to play</p>
     </div>
     <div class="hero-art" role="img" aria-label="Stylized supercar on an open road at sunset"><div class="sun"></div><div class="road"></div><div class="car"></div><div class="tag">RACE WITH PUNEETH // DRIVE YOUR WAY</div></div>
   </div>
 
-  <section id="multiplayer"><div class="wrap">
-    <div class="eyebrow">Race with friends</div><h2>Create your multiplayer race</h2>
-    <p class="muted">Choose a track, car and lap count. Create a private room and invite up to three friends to race online.</p>
-    <div class="lobby-grid">
-      <div class="lobby-panel">
-        <label class="field-label" for="playerName">Your racer name</label><input class="field" id="playerName" maxlength="16" placeholder="Enter your name" value="Puneeth">
-        <span class="field-label">Choose your track</span><div class="track-grid" id="trackChoices">
-          <button class="choice active" data-track="city"><strong>🏙️ City Circuit</strong><small>Neon streets · Tight turns</small></button>
-          <button class="choice" data-track="forest"><strong>🌲 Forest Run</strong><small>Woodland roads · Fast bends</small></button>
-          <button class="choice" data-track="desert"><strong>🏜️ Desert Rally</strong><small>Open straights · Sandy edges</small></button>
-          <button class="choice" data-track="mountain"><strong>🏔️ Mountain Pass</strong><small>Cliff roads · Sharp corners</small></button>
-        </div>
-        <span class="field-label">Choose your car</span><div class="car-grid" id="carChoices">
-          <button class="choice active" data-car="volt"><strong>⚡ Volt GT</strong><small>Lime · Balanced</small></button>
-          <button class="choice" data-car="scarlet"><strong>🔥 Scarlet R</strong><small>Red · Acceleration</small></button>
-          <button class="choice" data-car="ocean"><strong>🌊 Ocean X</strong><small>Blue · Handling</small></button>
-          <button class="choice" data-car="shadow"><strong>🌑 Shadow S</strong><small>Black · Top speed</small></button>
-        </div>
-        <label class="field-label" for="lapCount">Race laps</label><select class="field" id="lapCount"><option value="3" selected>3 laps (default)</option><option value="1">1 lap</option><option value="2">2 laps</option><option value="5">5 laps</option><option value="7">7 laps</option></select>
-        <div class="room-actions"><button class="btn" id="createRoom">CREATE ROOM</button><button class="btn secondary" id="showJoin">JOIN WITH CODE</button></div>
-        <div id="joinPanel" hidden><label class="field-label" for="joinCode">Room code</label><input class="field" id="joinCode" maxlength="6" placeholder="ENTER CODE"><button class="btn secondary" id="joinRoom" style="margin-top:10px">CONTINUE</button></div>
-        <div class="room-result" id="roomResult"><div class="eyebrow">LIVE ROOM CODE</div><div class="room-code" id="roomCode">------</div><p class="muted" id="roomDetails"></p></div>
-        <p class="notice" id="connectionNotice">Connect to the online server to create or join a live room.</p>
-      </div>
-      <aside class="lobby-panel"><div class="eyebrow">Race settings</div><h3 style="margin:10px 0">Your race setup</h3><p class="selected-summary" id="setupSummary">City Circuit · Volt GT · 3 laps · Maximum 4 racers</p><div style="border-top:1px solid var(--line);margin:20px 0"></div><div class="muted" style="font-size:14px;line-height:1.8"><b style="color:var(--white)">Online race</b><br>• Private room codes<br>• Up to 4 live players<br>• Live 3D car movement<br>• Live lap counter and leaderboard<br>• Winner announcement</div><div id="playersList" style="margin-top:16px;padding:13px;border-radius:9px;background:#0a101b;color:var(--muted);font-size:13px">Waiting for players…</div><button class="btn" id="startRace" style="margin-top:12px;width:100%" disabled>START RACE</button><div id="leaderboard" style="margin-top:12px;color:var(--muted);font-size:13px"></div><div style="margin-top:20px;padding:13px;border-radius:9px;background:#0a101b;color:var(--muted);font-size:12px">PC: WASD / arrow keys<br>Mobile: on-screen driving controls</div></aside>
-    </div>
-  </div></section>
-
   <section id="play"><div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">The driver's seat</div><h2>Play the browser demo</h2><p class="muted">A real-time 3D racing circuit. Create or join a room to race with friends.</p></div><button class="btn secondary" id="reset">RESET DRIVE</button></div>
+    <div class="section-head"><div><div class="eyebrow">The driver's seat</div><h2>Play the browser demo</h2><p class="muted">Hold the pedals or use your keyboard to drive.</p></div><div class="head-btns"><button class="btn secondary" id="changeChar">CHANGE DRIVER</button><button class="btn secondary" id="reset">RESET DRIVE</button></div></div>
     <div class="game-shell">
       <div class="game-top"><span>RACE WITH PUNEETH · DRIVE MODE</span><span id="status">READY</span></div>
-      <div id="game3d" aria-label="3D multiplayer racing game"></div>
-      <div class="game-bottom"><div class="controls"><span class="key">W / ↑ Accelerate</span><span class="key">S / ↓ Brake</span><span class="key">A D / ← → Steer</span><span class="key">SPACE Handbrake</span></div><span class="muted" id="speed">0 km/h · 0/3 laps</span></div><div class="mobile-pad"><button data-drive="left">◀</button><button data-drive="brake">BRAKE</button><button class="gas" data-drive="accelerate">GO</button><button data-drive="right">▶</button></div>
+      <div class="canvas-wrap">
+        <canvas id="game" aria-label="Playable driving game" width="1158" height="490"></canvas>
+        <div class="char-overlay" id="charOverlay" role="dialog" aria-label="Select your driver character">
+          <div class="char-sub">Select Your Driver</div>
+          <h3 class="char-title">CHOOSE A CHARACTER</h3>
+          <div class="char-grid">
+            <button type="button" class="char-card male selected" data-char="TOPPER" aria-pressed="true">
+              <div class="char-avatar" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                  <circle cx="21" cy="14.5" r="7" fill="#f1c27d"/>
+                  <path d="M14 13c0-5 3.5-8 7.5-8s7 3 7 7.5c-2.5-1.5-5-2-7.5-2s-4.5.7-7 2.5z" fill="#1e293b"/>
+                  <rect x="15.5" y="13.5" width="4.8" height="3" rx="1" fill="#0f172a"/>
+                  <rect x="21.7" y="13.5" width="4.8" height="3" rx="1" fill="#0f172a"/>
+                  <path d="M20.3 14.8h1.4" stroke="#0f172a" stroke-width="1.2"/>
+                  <path d="M10 36c0-6.5 4.8-11 11-11s11 4.5 11 11" fill="#c7ff4a"/>
+                  <path d="M17.5 25.5l3.5 5 3.5-5" stroke="#10150a" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="char-name">TOPPER</span>
+              <span class="char-role">Male Driver</span>
+            </button>
+            <button type="button" class="char-card female" data-char="SCIENTIST" aria-pressed="false">
+              <div class="char-avatar" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                  <path d="M12.5 21c-.5-9 3-15.5 8.5-15.5s9 6.5 8.5 15.5l1.5 6H11l1.5-6z" fill="#1e293b"/>
+                  <circle cx="21" cy="15" r="6.8" fill="#f1c27d"/>
+                  <path d="M14.2 13.5c1.5-4.5 4.2-6.5 7-6.5 3.2 0 5.5 2.2 6.6 6.2-2.2-1.2-4.6-1.7-7-1.7s-4.5.7-6.6 2z" fill="#0f172a"/>
+                  <circle cx="18.3" cy="15.2" r="1" fill="#0f172a"/>
+                  <circle cx="23.7" cy="15.2" r="1" fill="#0f172a"/>
+                  <path d="M18.8 18.4c1.2.9 3.2.9 4.4 0" stroke="#7c2d12" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M10 36c0-6.5 4.8-11 11-11s11 4.5 11 11" fill="#38bdf8"/>
+                  <path d="M17.5 25.5l3.5 5 3.5-5" stroke="#06131c" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="char-name">SCIENTIST</span>
+              <span class="char-role">Female Driver</span>
+            </button>
+          </div>
+          <button type="button" class="char-start" id="startDrive">DRIVE AS TOPPER</button>
+        </div>
+      </div>
+      <div class="touch-controls" aria-label="Mobile driving controls">
+        <div class="touch-group">
+          <button type="button" class="ctrl-btn steer" data-key="arrowleft" aria-label="Steer Left">◀</button>
+          <button type="button" class="ctrl-btn steer" data-key="arrowright" aria-label="Steer Right">▶</button>
+        </div>
+        <div class="touch-group">
+          <button type="button" class="ctrl-btn brake" data-key="arrowdown" aria-label="Brake">BRAKE</button>
+          <button type="button" class="ctrl-btn gas" data-key="arrowup" aria-label="Accelerate">GAS</button>
+        </div>
+      </div>
+      <div class="game-bottom"><div class="controls"><span class="key">W / ↑ Accelerate</span><span class="key">S / ↓ Brake</span><span class="key">A D / ← → Steer</span><span class="key">SPACE Handbrake</span></div><span class="muted" id="speed">0 km/h</span></div>
     </div>
   </div></section>
 
   <section id="features"><div class="wrap"><div class="eyebrow">Built for the open road</div><h2>Make every drive yours.</h2>
     <div class="features">
-      <article class="feature"><div>🏎️</div><b>Supercar energy</b><p>A bold supercar-inspired driving experience with responsive acceleration and steering.</p></article>
+      <article class="feature"><div>🏎</div><b>Supercar energy</b><p>A bold supercar-inspired driving experience with responsive acceleration and steering.</p></article>
       <article class="feature"><div>🌄</div><b>Open-world spirit</b><p>Explore a road-trip inspired environment with a sense of space and freedom.</p></article>
-      <article class="feature"><div>🎮</div><b>Jump straight in</b><p>Play right in your browser with simple keyboard controls. No installation for the demo.</p></article>
+      <article class="feature"><div>🎮</div><b>Jump straight in</b><p>Play right in your browser with simple touch or keyboard controls. No installation for the demo.</p></article>
     </div>
   </div></section>
 
   <section id="about"><div class="wrap"><div class="eyebrow">About the project</div><h2>Built for people who love driving.</h2><p class="muted" style="max-width:760px">RACE WITH PUNEETH is an independent browser-game project by Puneeth, focused on supercar-style driving. This starter website includes a playable arcade-style preview and search-engine-friendly page metadata. The full Unreal Engine-quality game would be a separate downloadable or streamed build; a website alone cannot turn a browser demo into an Unreal Engine game.</p></div></section>
 </main>
-<footer><div class="wrap">© <span id="year"></span> RACE WITH PUNEETH. Independent game project.</div></footer>
-<script>window.RACE_SERVER_URL = 'https://race-with-puneeth-a12x.onrender.com';</script>
-<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<footer><div class="wrap">© <span id="year">2026</span> RACE WITH PUNEETH. Independent game project.</div></footer>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const socket = window.io(window.RACE_SERVER_URL || window.location.origin);
-const $ = id => document.getElementById(id);
-const trackNames={city:'City Circuit',forest:'Forest Run',desert:'Desert Rally',mountain:'Mountain Pass'};
-const carNames={volt:'Volt GT',scarlet:'Scarlet R',ocean:'Ocean X',shadow:'Shadow S'};
-const carColors={volt:0xbaff42,scarlet:0xff394f,ocean:0x24a9ff,shadow:0x353b49};
-let chosenTrack='city',chosenCar='volt',roomCode=null,myId=null,roomState=null,keys={},driveState={accelerate:false,brake:false,left:false,right:false};
-function updateSetup(){ $('setupSummary').textContent=`${trackNames[chosenTrack]} · ${carNames[chosenCar]} · ${$('lapCount').value} laps · Maximum 4 racers`; }
-document.querySelectorAll('#trackChoices .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#trackChoices .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosenTrack=b.dataset.track;updateSetup()}));
-document.querySelectorAll('#carChoices .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#carChoices .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosenCar=b.dataset.car;updateSetup()}));
-$('lapCount').addEventListener('change',updateSetup);
-function setNotice(t){$('connectionNotice').textContent=t;}
-socket.on('connect',()=>setNotice('Connected to multiplayer server. Create a room or join a friend.'));
-socket.on('disconnect',()=>setNotice('Connection lost. Reconnecting…'));
-socket.on('connect_error',()=>setNotice('Cannot reach the game server yet. Check the server URL after deployment.'));
-socket.on('room:created',data=>enterRoom(data));
-socket.on('room:joined',data=>enterRoom(data));
-socket.on('room:error',m=>{setNotice(m);alert(m)});
-socket.on('room:update',state=>{roomState=state;renderRoom(state)});
-socket.on('race:started',()=>setNotice('Race started! Good luck!'));
-socket.on('race:finished',data=>setNotice(`${data.name} wins the race!`));
-function enterRoom(data){buildTrack(data.track);roomCode=data.code;myId=data.playerId;$('roomResult').classList.add('show');$('roomCode').textContent=roomCode;$('roomDetails').textContent=`Share this code with your friends. Track: ${trackNames[data.track]}. ${data.laps} laps.`;$('connectionNotice').textContent='Room connected. Share the code with up to 3 friends.';document.getElementById('play').scrollIntoView({behavior:'smooth'});}
-$('createRoom').onclick=()=>{const name=$('playerName').value.trim();if(!name)return alert('Enter your racer name.');socket.emit('room:create',{name,track:chosenTrack,car:chosenCar,laps:Number($('lapCount').value)});};
-$('showJoin').onclick=()=>{$('joinPanel').hidden=!$('joinPanel').hidden;};
-$('joinRoom').onclick=()=>{const name=$('playerName').value.trim(),code=$('joinCode').value.trim().toUpperCase();if(!name||!code)return alert('Enter your name and room code.');socket.emit('room:join',{name,car:chosenCar,code});};
-$('startRace').onclick=()=>socket.emit('race:start',{code:roomCode});
-function renderRoom(s){roomState=s;const me=s.players.find(p=>p.id===myId);$('playersList').innerHTML='<b style="color:white">Players ('+s.players.length+'/4)</b><br>'+s.players.map(p=>`${p.name}${p.id===s.hostId?' · HOST':''}${p.id===myId?' · YOU':''}`).join('<br>');$('startRace').disabled=s.hostId!==myId||s.status!=='waiting';$('startRace').textContent=s.status==='running'?'RACE IN PROGRESS':s.status==='finished'?'RACE FINISHED':'START RACE';$('leaderboard').innerHTML='<b style="color:white">'+(s.status==='waiting'?'RACERS':'LIVE LEADERBOARD')+'</b><br>'+[...s.players].sort((a,b)=>b.overallProgress-a.overallProgress).map((p,i)=>`${i+1}. ${p.name} — Lap ${Math.min(s.laps,p.lap)}/${s.laps}${p.finished?' · FINISHED':''}`).join('<br>');$('speed').textContent=`${Math.round(me?.speed||0)} km/h · ${me?.lap||0}/${s.laps} laps`;if(s.winner)setNotice(`${s.winner.name} wins!`);}
-// Three.js 3D scene
-const host=$('game3d'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb8c7);scene.fog=new THREE.Fog(0x9bb8c7,65,180);
-const camera=new THREE.PerspectiveCamera(60,1,.1,300);camera.position.set(0,22,34);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x526044,2));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-25,45,20);sun.castShadow=true;scene.add(sun);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.MeshStandardMaterial({color:0x54734d}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-const trackGroup=new THREE.Group();scene.add(trackGroup);let cars=new Map();
-function ring(radius,thickness,color,y){const m=new THREE.Mesh(new THREE.RingGeometry(radius-thickness/2,radius+thickness/2,128),new THREE.MeshStandardMaterial({color,roughness:.92}));m.rotation.x=-Math.PI/2;m.scale.set(29,17,1);m.position.y=y;trackGroup.add(m);return m;}
-function buildTrack(kind){while(trackGroup.children.length)trackGroup.remove(trackGroup.children[0]);ring(1,.20,0x343b43,0);ring(.82,.012,0xe8e5d6,.015);ring(1.18,.012,0xe8e5d6,.015);const grass=new THREE.Mesh(new THREE.CircleGeometry(22,96),new THREE.MeshStandardMaterial({color:kind==='desert'?0xb99155:kind==='mountain'?0x63736a:0x365b3d}));grass.rotation.x=-Math.PI/2;grass.scale.set(1.65,1,1);grass.position.y=-.05;trackGroup.add(grass);
- const rand=(a,b)=>a+Math.random()*(b-a);for(let i=0;i<70;i++){const a=rand(0,Math.PI*2),r=rand(31,63),x=Math.cos(a)*r,z=Math.sin(a)*r;let g;if(kind==='city'){g=new THREE.Mesh(new THREE.BoxGeometry(rand(3,7),rand(7,25),rand(3,7)),new THREE.MeshStandardMaterial({color:[0x536578,0x727b87,0x384a60][i%3]}));g.position.set(x,g.geometry.parameters.height/2,z);}else if(kind==='mountain'){g=new THREE.Mesh(new THREE.ConeGeometry(rand(4,10),rand(12,30),5),new THREE.MeshStandardMaterial({color:0x66766d}));g.position.set(x, g.geometry.parameters.height/2-1,z);}else if(kind==='desert'){g=new THREE.Mesh(new THREE.ConeGeometry(1.3,rand(3,7),5),new THREE.MeshStandardMaterial({color:0x397047}));g.position.set(x,g.geometry.parameters.height/2,z);}else{g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,3,6),new THREE.MeshStandardMaterial({color:0x65462d}));trunk.position.y=1.5;g.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(2.2,6,7),new THREE.MeshStandardMaterial({color:0x1e5637}));crown.position.y=5;g.add(crown);g.position.set(x,0,z);}trackGroup.add(g);}
-}
-buildTrack('city');
-function makeCar(id,name,car){const group=new THREE.Group();const color=carColors[car]||0xffffff;const body=new THREE.Mesh(new THREE.BoxGeometry(2.1,.65,4),new THREE.MeshStandardMaterial({color,metalness:.55,roughness:.3}));body.position.y=.85;body.castShadow=true;group.add(body);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.72,1.8),new THREE.MeshStandardMaterial({color:0x1b3445,metalness:.35,roughness:.2}));cabin.position.set(0,1.48,-.15);cabin.castShadow=true;group.add(cabin);for(const x of [-1,1])for(const z of [-1.25,1.25]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,16),new THREE.MeshStandardMaterial({color:0x111318}));w.rotation.z=Math.PI/2;w.position.set(x*1.05,.55,z);group.add(w);}const label=document.createElement('canvas');label.width=256;label.height=64;const c=label.getContext('2d');c.fillStyle='rgba(5,10,18,.8)';c.fillRect(0,0,256,64);c.fillStyle='white';c.font='bold 27px Arial';c.textAlign='center';c.fillText(name.slice(0,16),128,42);const tex=new THREE.CanvasTexture(label);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));sprite.scale.set(5,1.25,1);sprite.position.y=3;group.add(sprite);scene.add(group);cars.set(id,{group,car});return group;}
-function resize(){const w=host.clientWidth||800,h=host.clientHeight||490;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(host);resize();
-function placeCar(p){let obj=cars.get(p.id);if(!obj)makeCar(p.id,p.name,p.car);obj=cars.get(p.id);const a=(p.progress||0)*Math.PI*2,rx=29,rz=17,lane=(p.lane||0)*2.4;const x=Math.cos(a)*(rx+lane),z=Math.sin(a)*(rz+lane*.6);obj.group.position.set(x,.0,z);obj.group.rotation.y=-a+Math.PI/2;}
-function animate(){requestAnimationFrame(animate);if(roomState){const active=new Set();roomState.players.forEach(p=>{active.add(p.id);placeCar(p)});for(const [id,o] of cars){if(!active.has(id)){scene.remove(o.group);cars.delete(id)}}const me=roomState.players.find(p=>p.id===myId);if(me){const a=(me.progress||0)*Math.PI*2,rx=29,rz=17;const target=new THREE.Vector3(Math.cos(a)*rx,7,Math.sin(a)*rz);camera.position.lerp(new THREE.Vector3(target.x-Math.cos(a)*13,9,target.z-Math.sin(a)*13),.08);camera.lookAt(target.x,1,target.z);}}else{camera.position.lerp(new THREE.Vector3(0,24,36),.03);camera.lookAt(0,0,0);}renderer.render(scene,camera);}animate();
-// keyboard and touch controls
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function sendInput(){const input={accelerate:!!(keys.w||keys.arrowup||driveState.accelerate),brake:!!(keys.s||keys.arrowdown||driveState.brake),left:!!(keys.a||keys.arrowleft||driveState.left),right:!!(keys.d||keys.arrowright||driveState.right)};if(roomCode)socket.emit('player:input',{code:roomCode,input});}
-setInterval(sendInput,50);document.querySelectorAll('[data-drive]').forEach(b=>{const k=b.dataset.drive;const down=e=>{e.preventDefault();driveState[k]=true;};const up=()=>driveState[k]=false;b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up));});
-$('reset').onclick=()=>{driveState={accelerate:false,brake:false,left:false,right:false};keys={};};
-$('year').textContent=new Date().getFullYear();updateSetup();
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+(() => {
+ const canvas=document.getElementById("game");
+ const speedEl=document.getElementById("speed");
+ const status=document.getElementById("status");
+ const overlay=document.getElementById("charOverlay");
+ const startBtn=document.getElementById("startDrive");
+ const cards=[...document.querySelectorAll(".char-card")];
+ const keys={}, pointers=new Map();
+ let speed=0, steering=0, distance=0, selectedChar="TOPPER", gameStarted=false, crashTimer=0;
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x91b6ce);
+ scene.fog=new THREE.Fog(0x91b6ce,65,230);
+ const camera=new THREE.PerspectiveCamera(62,1,.1,500);
+ camera.position.set(0,6,12);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true, powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.12;
+
+ scene.add(new THREE.HemisphereLight(0xd9efff,0x53613c,2.0));
+ const sun=new THREE.DirectionalLight(0xfff0d2,3.0);
+ sun.position.set(-35,55,-25); sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ sun.shadow.camera.left=-45; sun.shadow.camera.right=45;
+ sun.shadow.camera.top=55; sun.shadow.camera.bottom=-55;
+ scene.add(sun);
+
+ const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ const grass=mat(0x527a48), asphalt=mat(0x303640), shoulder=mat(0xc6c0a8), lineMat=mat(0xf3f0d9);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(18,260),asphalt);
+ road.rotation.x=-Math.PI/2; road.position.set(0,-.06,-105); road.receiveShadow=true; scene.add(road);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,300),grass);
+ ground.rotation.x=-Math.PI/2; ground.position.set(0,-.18,-110); ground.receiveShadow=true; scene.add(ground);
+ for(const x of [-9.25,9.25]){
+  const edge=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,260),shoulder);
+  edge.position.set(x,.01,-105); scene.add(edge);
+ }
+ const laneMarkers=[];
+ for(let z=8;z>-245;z-=13){
+  for(const x of [-3,3]){
+   const dash=new THREE.Mesh(new THREE.BoxGeometry(.13,.035,5.5),lineMat);
+   dash.position.set(x,.015,z); scene.add(dash); laneMarkers.push(dash);
+  }
+ }
+ function makeCar(color, player=false){
+  const g=new THREE.Group();
+  const bodyMat=mat(color,.34,.42), glass=mat(0x172b3a,.2,.25), rubber=mat(0x101318), metal=mat(0x87919b,.3,.7);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.62,4.05),bodyMat);
+  body.position.y=.72; body.castShadow=true; g.add(body);
+  const hood=new THREE.Mesh(new THREE.BoxGeometry(1.92,.18,1.05),bodyMat);
+  hood.position.set(0,1.02,-1.35); g.add(hood);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.68,1.85),glass);
+  cabin.position.set(0,1.28,.18); cabin.castShadow=true; g.add(cabin);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.52,.12,1.72),bodyMat);
+  roof.position.set(0,1.64,.18); g.add(roof);
+  for(const x of [-1,1]) for(const z of [-1.35,1.35]){
+   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.22,18),rubber);
+   wheel.rotation.z=Math.PI/2; wheel.position.set(x*1.04,.42,z); wheel.castShadow=true; g.add(wheel);
+   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.23,12),metal);
+   hub.rotation.z=Math.PI/2; hub.position.copy(wheel.position); g.add(hub);
+  }
+  const lampMat=mat(player?0xeaffc1:0xffd8a0,.25);
+  for(const x of [-.68,.68]){
+   const lamp=new THREE.Mesh(new THREE.BoxGeometry(.38,.16,.06),lampMat);
+   lamp.position.set(x,.78,-2.04); g.add(lamp);
+  }
+  if(player){
+   const stripe=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,3.55),mat(0xffffff,.5));
+   stripe.position.set(0,1.045,-.05); g.add(stripe);
+  }
+  return g;
+ }
+ const player=makeCar(0xbaff42,true); player.position.set(0,0,4); scene.add(player);
+ const traffic=[];
+ const trafficColors=[0xff5c5c,0x38bdf8,0xfbbf24,0xc084fc,0xf97316];
+ function addTraffic(z){
+  const lanes=[-5.8,0,5.8], lane=lanes[Math.floor(Math.random()*lanes.length)];
+  const car=makeCar(trafficColors[Math.floor(Math.random()*trafficColors.length)]);
+  car.position.set(lane,0,z); scene.add(car);
+  traffic.push({mesh:car,lane,speed:24+Math.random()*18});
+ }
+ function clearTraffic(){for(const t of traffic)scene.remove(t.mesh);traffic.length=0;[-38,-68,-98,-128].forEach(addTraffic);}
+ const trees=[];
+ function treeAt(x,z,scale=1){
+  const group=new THREE.Group();
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2.1,7),mat(0x60432c));
+  trunk.position.y=1.05; trunk.castShadow=true; group.add(trunk);
+  const crown=new THREE.Mesh(new THREE.ConeGeometry(1.25,3.5,8),mat(0x28563a));
+  crown.position.y=3.25; crown.castShadow=true; group.add(crown);
+  group.position.set(x,0,z); group.scale.setScalar(scale); scene.add(group); trees.push(group);
+ }
+ for(let z=8;z>-245;z-=13){
+  treeAt(-14-Math.random()*8,z, .8+Math.random()*.65);
+  treeAt(14+Math.random()*8,z-5, .8+Math.random()*.65);
+ }
+ // Distant low-poly hills add depth without expensive assets.
+ for(let i=0;i<16;i++){
+  const hill=new THREE.Mesh(new THREE.ConeGeometry(12+Math.random()*12,12+Math.random()*15,7),mat(i%2?0x6b8067:0x718777));
+  hill.position.set((i-8)*24,4,-185-Math.random()*28); scene.add(hill);
+ }
+ // Roadside 3D signboards.
+ for(const x of [-13,13]){
+  const post=new THREE.Mesh(new THREE.BoxGeometry(.22,5,.22),mat(0x263241));
+  post.position.set(x,2.5,-55); scene.add(post);
+  const board=new THREE.Mesh(new THREE.BoxGeometry(5.2,2.1,.25),mat(0x102033,.5,.2));
+  board.position.set(x,5,-55); scene.add(board);
+  const label=document.createElement("canvas"); label.width=512; label.height=200;
+  const cx=label.getContext("2d"); cx.fillStyle="#102033";cx.fillRect(0,0,512,200);
+  cx.strokeStyle="#c7ff4a";cx.lineWidth=8;cx.strokeRect(6,6,500,188);
+  cx.fillStyle="#c7ff4a";cx.font="900 48px Arial";cx.fillText("RACE WITH",30,78);
+  cx.fillStyle="#fff";cx.font="900 54px Arial";cx.fillText("PUNEETH",30,145);
+  const tex=new THREE.CanvasTexture(label);tex.colorSpace=THREE.SRGBColorSpace;
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(5.05,1.95),new THREE.MeshBasicMaterial({map:tex}));
+  face.position.set(x,5, -54.86);scene.add(face);
+ }
+ const clock=new THREE.Clock();
+ function selectChar(name){
+  selectedChar=name;
+  cards.forEach(card=>{
+   const on=card.dataset.char===name;
+   card.classList.toggle("selected",on);card.setAttribute("aria-pressed",String(on));
+  });
+  startBtn.textContent="DRIVE AS "+name;
+  startBtn.classList.toggle("female",name==="SCIENTIST");
+ }
+ cards.forEach(card=>card.addEventListener("click",()=>selectChar(card.dataset.char)));
+ function syncPointers(){
+  document.querySelectorAll(".ctrl-btn").forEach(btn=>{
+   const held=[...pointers.values()].includes(btn.dataset.key);
+   btn.classList.toggle("active",held);
+   if(held)keys["touch_"+btn.dataset.key]=true;else delete keys["touch_"+btn.dataset.key];
+  });
+ }
+ document.querySelectorAll(".ctrl-btn").forEach(btn=>{
+  const k=btn.dataset.key;
+  btn.addEventListener("pointerdown",e=>{e.preventDefault();pointers.set(e.pointerId,k);syncPointers();});
+  const release=e=>{pointers.delete(e.pointerId);syncPointers();};
+  btn.addEventListener("pointerup",release);btn.addEventListener("pointercancel",release);
+  btn.addEventListener("lostpointercapture",release);
+  btn.addEventListener("contextmenu",e=>e.preventDefault());
+ });
+ addEventListener("pointerup",e=>{if(pointers.has(e.pointerId)){pointers.delete(e.pointerId);syncPointers();}});
+ addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();keys[k]=true;
+  if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(k))e.preventDefault();
+ });
+ addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+ addEventListener("blur",()=>{Object.keys(keys).forEach(k=>keys[k]=false);pointers.clear();syncPointers();});
+ function resetGame(){
+  speed=0;steering=0;distance=0;crashTimer=0;
+  clearTraffic();player.position.x=0;player.rotation.y=0;
+  status.textContent=gameStarted?selectedChar+" · READY":"CHOOSE DRIVER";
+ }
+ startBtn.addEventListener("click",()=>{gameStarted=true;overlay.classList.add("hidden");resetGame();});
+ document.getElementById("changeChar").addEventListener("click",()=>{
+  gameStarted=false;speed=0;pointers.clear();syncPointers();overlay.classList.remove("hidden");status.textContent="CHOOSE DRIVER";
+ });
+ document.getElementById("reset").addEventListener("click",resetGame);
+ function resize(){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();
+ }
+ addEventListener("resize",resize);resize();
+ function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),.04);
+  const accel=keys.w||keys.arrowup||keys.touch_arrowup;
+  const brake=keys.s||keys.arrowdown||keys.touch_arrowdown;
+  const turn=(keys.a||keys.arrowleft||keys.touch_arrowleft?-1:0)+(keys.d||keys.arrowright||keys.touch_arrowright?1:0);
+  if(gameStarted&&!crashTimer){
+   speed=THREE.MathUtils.clamp(speed+(accel?52:-13)*dt-(brake?105:0)*dt-(keys[" "]?72:0)*dt,0,240);
+   steering=THREE.MathUtils.damp(steering,turn,5.5,dt);
+   player.position.x=THREE.MathUtils.clamp(player.position.x+steering*(4+speed*.045)*dt,-7,7);
+   player.rotation.y=THREE.MathUtils.damp(player.rotation.y,-steering*.2,7,dt);
+   distance+=speed*dt*.11;
+   for(const t of traffic){
+    t.mesh.position.z+=((speed/3.6)-t.speed)*dt;
+    if(t.mesh.position.z>13){t.mesh.position.z=-180-Math.random()*35;t.lane=[-5.8,0,5.8][Math.floor(Math.random()*3)];t.mesh.position.x=t.lane;}
+    if(Math.abs(t.mesh.position.z-player.position.z)<3.3&&Math.abs(t.mesh.position.x-player.position.x)<2.1){
+     crashTimer=1.6;status.textContent="CRASHED";speed=0;
+    }
+   }
+   // Recycle the scenery to create an endless road.
+   for(const obj of [...trees]){
+    if(obj.position.z>18)obj.position.z-=260;
+   }
+  }else if(crashTimer){
+   crashTimer-=dt;
+   if(crashTimer<=0)resetGame();
+  }else speed=0;
+  // Dashed lane markers scroll toward the player.
+  for(const dash of laneMarkers){dash.position.z+=speed/3.6*dt*1.8;if(dash.position.z>15)dash.position.z-=253;}
+  // Smooth GTA-style elevated chase camera, with a small steering look-ahead.
+  const targetCam=new THREE.Vector3(player.position.x*.55,6.8,13.5);
+  camera.position.lerp(targetCam,1-Math.exp(-4.2*dt));
+  camera.lookAt(player.position.x*.42,1.1,-13);
+  renderer.render(scene,camera);
+  speedEl.textContent=Math.round(speed)+" km/h";
+  if(gameStarted&&!crashTimer)status.textContent=selectedChar+" · "+(speed>1?"DRIVING":"READY");
+ }
+ clearTraffic();
+ document.getElementById("year").textContent=new Date().getFullYear();
+ animate();
+})();
 </script>
 </body></html>
